@@ -10,6 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Visitor counter (GoatCounter) -->
+  <script data-goatcounter="https://mitzvahgames.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+
   <style>
     /* ============ COLOURS & BASICS (matches Mitzvah Catch) ============ */
     :root {
@@ -161,6 +165,9 @@
   <main>
     <h2 class="section-title">Pick a game</h2>
     <div class="grid" id="games"></div>
+
+    <h2 class="section-title" style="margin-top:48px">Parasha Games</h2>
+    <div class="grid" id="parasha"></div>
   </main>
 
   <footer>
@@ -197,10 +204,23 @@
       {
         title: "Coming soon",
         description: "Another game is in the works. Watch this space!",
+        emoji: "✨",
+        colour: "#fde4c8",
+        soon: true
+      }
+    ];
+
+    /* PARASHA GAMES section — one card linking to the Parasha Games page.
+       (New parasha games are added on that page, not here.) */
+    const PARASHA = [
+      {
+        title: "Parasha Games",
+        description: "A game for the weekly parasha. This week: Miketz — help Yosef through seven years of plenty and famine!",
         icon: "scroll",
         emoji: "📜",
         colour: "#fde4c8",
-        soon: true
+        link: "/parasha/",
+        button: "See the games ▶"
       }
     ];
 
@@ -270,20 +290,24 @@
     };
 
     /* ---------- Builds the cards (no need to edit below) ---------- */
-    const grid = document.getElementById("games");
-    GAMES.forEach(game => {
-      const card = document.createElement(game.soon ? "div" : "a");
-      card.className = "card" + (game.soon ? " soon" : "");
-      if (!game.soon) card.href = game.link;
-      card.innerHTML = `
-        <div class="card-art" style="background:${game.colour}">${ICONS[game.icon] || game.emoji}</div>
-        <div class="card-body">
-          <h3>${game.title}</h3>
-          <p>${game.description}</p>
-          <span class="btn">${game.soon ? "Coming soon" : "Play now ▶"}</span>
-        </div>`;
-      grid.appendChild(card);
-    });
+    function buildCards(list, gridId) {
+      const grid = document.getElementById(gridId);
+      list.forEach(game => {
+        const card = document.createElement(game.soon ? "div" : "a");
+        card.className = "card" + (game.soon ? " soon" : "");
+        if (!game.soon) card.href = game.link;
+        card.innerHTML = `
+          <div class="card-art" style="background:${game.colour}">${ICONS[game.icon] || game.emoji}</div>
+          <div class="card-body">
+            <h3>${game.title}</h3>
+            <p>${game.description}</p>
+            <span class="btn">${game.soon ? "Coming soon" : (game.button || "Play now ▶")}</span>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+    buildCards(GAMES, "games");
+    buildCards(PARASHA, "parasha");
   </script>
 </body>
 </html>
